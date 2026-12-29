@@ -1,29 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habitly - Habit Tracker</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Habitly helps you build better habits, one day at a time.">
+  <title>Habitly - Build better habits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>🌱 Habitly</h1>
-        <p>Tuesday, 15 December</p>
-    </header>
-    <main>
-        <section>
-            <h2>Welcome to Habitly!</h2>
-            <p>Build better habits, one day at a time.</p>
-        </section>
-        <section>
-            <h2>Your Daily Summary</h2>
-        </section>
-        <section>
-            <h2>My Habits</h2>
-        </section>
-    </main>
-    <footer>
-        <p>Built with the CodGen Frontend Internship | codgen.in</p>
-    </footer>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo"><span class="logo-icon" aria-hidden="true">🔥</span> Habitly</h1>
+      <p class="today" id="today-date"></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="quote-card" aria-labelledby="quote-heading">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <div>
+        <h2 id="quote-heading">Daily inspiration</h2>
+        <p id="quote-text" aria-live="polite">Loading...</p>
+        <p class="quote-author" id="quote-author"></p>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Summary">
+      <article class="stat-card">
+        <p class="stat-label">Done today</p>
+        <p class="stat-value" id="done-today">0/0</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Your habits</p>
+        <p class="stat-value" id="total-habits">0</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Today's progress</p>
+        <p class="stat-value" id="progress-percent">0%</p>
+      </article>
+    </section>
+
+    <section class="add-section" aria-labelledby="add-heading">
+      <h2 id="add-heading" class="section-title">Add a new habit</h2>
+      <form id="habit-form" class="habit-form">
+        <label class="sr-only" for="habit-input">Habit name</label>
+        <input id="habit-input" name="habit" type="text" maxlength="60" placeholder="e.g. Read 20 pages" autocomplete="off">
+        <div class="emoji-picker" role="group" aria-label="Choose an emoji">
+          <span class="picker-label">Emoji:</span>
+          <button class="emoji-choice selected" type="button" data-emoji="⭐" aria-pressed="true" aria-label="Star">⭐</button>
+          <button class="emoji-choice" type="button" data-emoji="📚" aria-pressed="false" aria-label="Books">📚</button>
+          <button class="emoji-choice" type="button" data-emoji="🏃" aria-pressed="false" aria-label="Running">🏃</button>
+          <button class="emoji-choice" type="button" data-emoji="💧" aria-pressed="false" aria-label="Water">💧</button>
+          <button class="emoji-choice" type="button" data-emoji="🧘" aria-pressed="false" aria-label="Meditation">🧘</button>
+          <button class="emoji-choice" type="button" data-emoji="💻" aria-pressed="false" aria-label="Laptop">💻</button>
+        </div>
+        <button class="btn add-btn" type="submit">+ Add habit</button>
+      </form>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="habits-title">
+      <h2 id="habits-title" class="section-title">Your habits</h2>
+      <div class="habit-grid" id="habit-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with the CodGen Frontend Internship | <a href="https://codgen.in" target="_blank" rel="noopener noreferrer">codgen.in</a></p>
+  </footer>
 </body>
 </html>

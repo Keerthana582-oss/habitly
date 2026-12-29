@@ -1,0 +1,107 @@
+/* Habitly - Week 2: responsive styling for the working habit tracker. */
+:root {
+  --navy: #0B1F3A;
+  --teal: #14B8A6;
+  --teal-dark: #0F9488;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #64748B;
+  --danger: #DC2626;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(11, 31, 58, 0.08);
+  --shadow-hover: 0 8px 24px rgba(11, 31, 58, 0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+main { flex: 1; padding-bottom: var(--space-4); }
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 var(--space-2); }
+.site-header { background: var(--navy); color: #fff; padding: var(--space-3) 0; border-bottom: 4px solid var(--teal); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+.logo { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+.logo-icon { margin-right: 5px; }
+.today { margin: 0; color: #CBD5E1; font-size: .95rem; }
+
+.quote-card {
+  display: flex; align-items: flex-start; gap: 14px;
+  margin: var(--space-4) 0 var(--space-3); padding: var(--space-3);
+  background: #E6FFFB; border: 1px solid #99F6E4; border-radius: var(--radius);
+}
+.quote-mark { color: var(--teal-dark); font-size: 3rem; line-height: .9; font-weight: 700; }
+.quote-card h2 { margin: 0 0 4px; color: var(--navy); font-size: .9rem; }
+#quote-text { margin: 0; font-weight: 500; }
+.quote-author { margin: 5px 0 0; color: var(--muted); font-size: .85rem; }
+
+.stats { display: grid; grid-template-columns: 1fr; gap: var(--space-2); margin: var(--space-3) 0 var(--space-4); }
+.stat-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-3); border-top: 4px solid var(--teal); }
+.stat-label { margin: 0; color: var(--muted); font-size: .85rem; font-weight: 500; }
+.stat-value { margin: var(--space-1) 0 0; color: var(--navy); font-size: 1.75rem; font-weight: 700; }
+.section-title { margin: 0 0 var(--space-2); color: var(--navy); font-size: 1.25rem; }
+.add-section { margin-bottom: var(--space-4); padding: var(--space-3); background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+.habit-form { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.habit-form input {
+  flex: 1 1 230px; min-width: 0; min-height: 46px; padding: 10px 14px;
+  border: 1px solid #CBD5E1; border-radius: 9px; font: inherit; color: var(--text); background: #fff;
+}
+.habit-form input:focus { outline: 3px solid rgba(20,184,166,.2); border-color: var(--teal-dark); }
+.emoji-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.picker-label { color: var(--muted); font-size: .85rem; }
+.emoji-choice { width: 38px; height: 38px; border: 1px solid transparent; border-radius: 8px; background: var(--bg); font-size: 1.15rem; cursor: pointer; }
+.emoji-choice.selected { border-color: var(--teal-dark); background: #CCFBF1; }
+.btn { min-height: 44px; padding: 0 var(--space-3); border: 0; border-radius: 9px; background: var(--teal); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s ease, transform .1s ease; }
+.btn:hover { background: var(--teal-dark); }
+.btn:active { transform: scale(.98); }
+.btn:focus-visible, .emoji-choice:focus-visible, .delete-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.add-btn { flex: 0 0 auto; }
+.form-message { min-height: 1.3em; margin: 8px 0 0; font-size: .88rem; }
+.form-message.error { color: var(--danger); }
+.form-message.success { color: #047857; }
+
+.habit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-3); padding-bottom: var(--space-6); }
+.habit-card { min-width: 0; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-3); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); transition: transform .2s ease, box-shadow .2s ease; }
+.habit-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.habit-card.is-complete { border: 1px solid #5EEAD4; background: #F0FDFA; }
+.habit-card-top { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
+.habit-emoji { width: 56px; height: 56px; display: grid; place-items: center; background: var(--bg); border-radius: var(--radius); font-size: 2rem; }
+.delete-btn { width: 34px; height: 34px; border: 0; border-radius: 8px; background: #FEE2E2; color: var(--danger); font-size: 1rem; cursor: pointer; }
+.habit-name { margin: var(--space-1) 0 0; color: var(--navy); font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+.habit-status { margin: 0 0 var(--space-1); color: var(--muted); font-size: .9rem; }
+.complete-btn { width: 100%; margin-top: auto; }
+.completed-btn { background: var(--navy); }
+.completed-btn:hover { background: #17365F; }
+.empty-state { grid-column: 1 / -1; padding: var(--space-6) var(--space-3); text-align: center; background: var(--card); border: 1px dashed #94A3B8; border-radius: var(--radius); color: var(--muted); }
+.empty-icon { font-size: 2.5rem; }
+.empty-state h3 { margin: 8px 0 4px; color: var(--navy); }
+.empty-state p { margin: 0; }
+.site-footer { margin-top: auto; padding: var(--space-3) var(--space-2); background: var(--navy); color: #CBD5E1; text-align: center; font-size: .9rem; }
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--teal); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@media (min-width: 768px) {
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .container { padding: 0 var(--space-4); }
+  .logo { font-size: 1.75rem; }
+}
+@media (max-width: 520px) {
+  .quote-card { padding: var(--space-2); }
+  .add-section { padding: var(--space-2); }
+  .add-btn { width: 100%; }
+  .habit-grid { grid-template-columns: 1fr; }
+}
