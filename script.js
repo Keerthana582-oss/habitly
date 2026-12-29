@@ -86,6 +86,8 @@ function escapeHTML(value) {
 function createHabitCard(habit) {
   const completed = habit.completedDates.includes(getToday());
   const safeName = escapeHTML(habit.name);
+  const streak = calculateStreak(habit.completedDates);
+
   return `
     <article class="habit-card ${completed ? "is-complete" : ""}">
       <div class="habit-card-top">
@@ -94,6 +96,7 @@ function createHabitCard(habit) {
       </div>
       <h3 class="habit-name">${safeName}</h3>
       <p class="habit-status">${completed ? "✓ Completed today" : "A little progress every day"}</p>
+      <p class="habit-streak">🔥 ${streak} day streak</p>
       <button class="btn complete-btn ${completed ? "completed-btn" : ""}" type="button" data-action="toggle" data-id="${habit.id}" aria-pressed="${completed}">
         ${completed ? "Completed ✓" : "Complete today"}
       </button>
