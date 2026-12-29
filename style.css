@@ -81,6 +81,12 @@ main { flex: 1; padding-bottom: var(--space-4); }
 .delete-btn { width: 34px; height: 34px; border: 0; border-radius: 8px; background: #FEE2E2; color: var(--danger); font-size: 1rem; cursor: pointer; }
 .habit-name { margin: var(--space-1) 0 0; color: var(--navy); font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
 .habit-status { margin: 0 0 var(--space-1); color: var(--muted); font-size: .9rem; }
+.habit-streak {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f59e0b;
+  margin: 8px 0 14px;
+}
 .complete-btn { width: 100%; margin-top: auto; }
 .completed-btn { background: var(--navy); }
 .completed-btn:hover { background: #17365F; }
