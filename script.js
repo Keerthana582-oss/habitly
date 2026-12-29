@@ -31,6 +31,25 @@ function getToday() {
   return new Date().toLocaleDateString("en-CA");
 }
 
+function getDateString(daysAgo) {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  return date.toLocaleDateString("en-CA");
+}
+
+function calculateStreak(completedDates) {
+  let streak = 0;
+
+  let daysAgo = completedDates.includes(getDateString(0)) ? 0 : 1;
+
+  while (completedDates.includes(getDateString(daysAgo))) {
+    streak++;
+    daysAgo++;
+  }
+
+  return streak;
+}
+
 function loadHabits() {
   try {
     const savedHabits = localStorage.getItem(STORAGE_KEY);
